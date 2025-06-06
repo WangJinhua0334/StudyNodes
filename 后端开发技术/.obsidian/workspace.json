@@ -1,0 +1,234 @@
+{
+  "main": {
+    "id": "5324373015726ba8",
+    "type": "split",
+    "children": [
+      {
+        "id": "4509724f8bf84da7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e7a7b303c61786dc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "后端开发学习笔记/后端开发学习笔记.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "后端开发学习笔记"
+            }
+          },
+          {
+            "id": "0ddaa3ccf071d6d2",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Excalidraw/Drawing 2025-06-06 11.59.51.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "Drawing 2025-06-06 11.59.51.excalidraw"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "08d4314fe4c94427",
+    "type": "split",
+    "children": [
+      {
+        "id": "7cb525c90b5a71e5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b2ca70a2edaee8b7",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabeticalReverse",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "50118d564664c3d8",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": true,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "c8c24e6683a4bfe6",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "7ab3f631b96a4cd5",
+    "type": "split",
+    "children": [
+      {
+        "id": "7a4c27caee892918",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6251248737c38bc8",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "5400541f48b9d1b1",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "b62d72f281d7622a",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "662a632e4c7fdf53",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Excalidraw/Drawing 2025-05-28 22.57.49.excalidraw.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Drawing 2025-05-28 22.57.49.excalidraw 的大纲"
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "horizontal",
+    "width": 388.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "markdown-importer:打开 Markdown 格式转换器": false,
+      "homepage:Open homepage": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false
+    }
+  },
+  "active": "0ddaa3ccf071d6d2",
+  "lastOpenFiles": [
+    "后端开发学习笔记/Redis讲解/Redis~.md",
+    "后端开发学习笔记/Redis讲解/assets/image-20250606下午93539508.png",
+    "后端开发学习笔记/Redis讲解/assets/image-20250606下午84422832.png",
+    "Pasted Image 20250606204421_871.png",
+    "Pasted Image 20250606204220_266.png",
+    "后端开发学习笔记/Redis讲解/assets/image-20250606下午53056861.png",
+    "后端开发学习笔记/Redis讲解/assets/image-20250606下午51737300.png",
+    "后端开发学习笔记/Redis讲解/assets/image-20250606下午51557273.png",
+    "后端开发学习笔记/Redis讲解/assets/image-20250606下午51513182.png",
+    "后端开发学习笔记/Redis讲解/assets/image-20250606下午50556553.png",
+    "后端开发学习笔记/Redis讲解/assets/image-20250606下午120102400.png",
+    "后端开发学习笔记/后端开发学习笔记.md",
+    "Excalidraw/Drawing 2025-06-06 11.59.51.excalidraw.md",
+    "后端开发学习笔记/分布式解决方案/分布式锁/Redis实现分布式锁/Redis 实现分布式锁.md",
+    "Excalidraw/桥接模式.excalidraw.md",
+    "Excalidraw/redis 的 rehash 过程.md",
+    "后端开发学习笔记/设计模式/结构型/assets",
+    "后端开发学习笔记/设计模式/结构型/笔记.md",
+    "后端开发学习笔记/设计模式/结构型",
+    "后端开发学习笔记/设计模式/Untitled Folder",
+    "后端开发学习笔记/设计模式/笔记.md",
+    "后端开发学习笔记/设计模式/Untitled.md",
+    "后端开发学习笔记/设计模式",
+    "后端开发学习笔记/Untitled Folder",
+    "后端开发学习笔记/分布式解决方案/分布式锁/Zookeeper 实现分布式.md",
+    "后端开发学习笔记/分布式解决方案/分布式 id/分布式 ID.md",
+    "Excalidraw/Drawing 2025-06-01 09.43.35.excalidraw.md",
+    "Excalidraw/Drawing 2025-05-29 01.14.31.excalidraw.md",
+    "Excalidraw/Drawing 2025-05-28 22.57.49.excalidraw.md",
+    "Excalidraw/Drawing 2025-05-19 08.08.06.excalidraw.md",
+    "Excalidraw/Drawing 2025-04-30 09.19.18.excalidraw.md",
+    "Excalidraw/Drawing 2025-04-06 12.10.38.excalidraw.md",
+    "后端开发学习笔记/Java并发/5. Java内置锁机制.md",
+    "后端开发学习笔记/Drools/assets",
+    "后端开发学习笔记/Drools/笔记.md",
+    "后端开发学习笔记/Drools/Untitled.md",
+    "后端开发学习笔记/Drools",
+    "后端开发学习笔记/Java并发/6. JUC显式锁.md",
+    "后端开发学习笔记/SpringCloud/seata/笔记.md",
+    "后端开发学习笔记/分布式解决方案/分布式事务/分布式事务.md",
+    "后端开发学习笔记/SpringCloud/seata/assets",
+    "后端开发学习笔记/SpringCloud/Sentinel/笔记.md",
+    "后端开发学习笔记/SpringCloud/seata",
+    "后端开发学习笔记/C++学习笔记/C语言笔记/4. 结构体与联合体.md",
+    "后端开发学习笔记/SpringCloud/gateway/笔记.md",
+    "后端开发学习笔记/SpringCloud/gateway",
+    "未命名.canvas"
+  ]
+}

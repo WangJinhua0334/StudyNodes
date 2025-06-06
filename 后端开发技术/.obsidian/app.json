@@ -1,0 +1,7 @@
+{
+  "newLinkFormat": "relative",
+  "strictLineBreaks": true,
+  "readableLineLength": true,
+  "alwaysUpdateLinks": true,
+  "promptDelete": false
+}
