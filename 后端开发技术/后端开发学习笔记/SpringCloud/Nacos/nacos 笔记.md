@@ -94,15 +94,12 @@ public class NacosConsumerApplication {
         @Autowired
         private RestTemplate restTemplate;
     
-		@Autowird
-		private DiscoveryClient discoveryClient;
+        @Autowird
+        private DiscoveryClient discoveryClient;
 
         @RequestMapping(value = "/echo/{str}", method = RequestMethod.GET)
         public String echo(@PathVariable String str) {
-			discoveryClient.getInstances("service-");
-		
-
-
+						discoveryClient.getInstances("service-");
             return restTemplate.getForObject("http://service-provider/echo/" + str, String.class);
         }
     }
@@ -221,9 +218,9 @@ public class ConfigController {
 ##  3. 配置参数自动刷新
 
 有三种方式实现配置参数自动刷新 
-- `@value("${xx}”)`获取配置+`@RefreshScope` 实现自动刷新
-- `@ConfigurationProperties` 无感自动刷新
-- `NacosConfigManager` 监听配置变化
+- `@value("${xx}”)`获取配置+`@RefreshScope` 实现自动刷新。
+- `@ConfigurationProperties` 无感自动刷新。
+- `NacosConfigManager` 监听配置变化。
 
 ### 1. 使用 `@Value("${xx}")` 获取配置 + `@RefreshScope` 实现自动刷新
 
@@ -357,7 +354,6 @@ public class MyConfigChangeListener {
 
 
 ![[../../../Pasted image 20250512102049.png]]
-
 
 
 

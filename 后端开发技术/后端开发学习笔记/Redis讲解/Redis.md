@@ -12,174 +12,13 @@
 
 
 
-## 2.2 数据类型及其操作
-
-以下是 Redis 各种数据类型及其常用操作命令的 Markdown 格式代码块：
-
-### 1. 字符串（String）
-
-
-
-```bash
-# 设置键值对
-SET key value
-
-# 获取键的值
-GET key
-
-# 增加键对应的整数值
-INCR key
-
-# 减少键对应的整数值
-DECR key
-
-# 增加键对应的整数值指定增量
-INCRBY key increment
-
-# 减少键对应的整数值指定减量
-DECRBY key decrement
-```
-
-### 2. 哈希（Hash）
-```bash
-# 为哈希表中的字段设置值
-HSET key field value
-
-# 获取哈希表中指定字段的值
-HGET key field
-
-# 同时设置多个字段
-HMSET key field1 value1 [field2 value2 ...]
-
-# 获取哈希表中所有字段和值
-HGETALL key
-
-# 判断哈希表中是否存在某个字段
-HEXISTS key field
-
-# 删除哈希表中的一个或多个字段
-HDEL key field1 [field2 ...]
-```
-
----
-
-### 3. 列表（List）
-```bash
-# 将一个或多个值插入到列表头部
-LPUSH key value1 [value2 ...]
-
-# 将一个或多个值插入到列表尾部
-RPUSH key value1 [value2 ...]
-
-# 从列表左侧弹出元素
-LPOP key
-
-# 从列表右侧弹出元素
-RPOP key
-
-# 获取列表中指定范围内的元素
-LRANGE key start stop
-
-# 获取列表长度
-LLEN key
-```
-
----
-
-### 4. 集合（Set）
-```bash
-# 向集合添加一个或多个成员
-SADD key member1 [member2 ...]
-
-# 返回集合中的所有成员
-SMEMBERS key
-
-# 判断成员是否在集合中
-SISMEMBER key member
-
-# 移除集合中的一个或多个成员
-SREM key member1 [member2 ...]
-
-# 返回两个集合的交集
-SINTER key1 [key2 ...]
-
-# 返回两个集合的并集
-SUNION key1 [key2 ...]
-
-# 返回两个集合的差集
-SDIFF key1 [key2 ...]
-```
-
-### 5. Sorted Set
-```bash
-# 添加一个或多个成员到有序集合，或更新已存在成员的分数
-ZADD key score1 member1 [score2 member2 ...]
-
-# 按索引范围返回有序集合中的成员
-ZRANGE key start stop [WITHSCORES]
-
-# 按分数范围返回有序集合中的成员
-ZRANGEBYSCORE key min max [WITHSCORES]
-
-# 移除有序集合中的一个或多个成员
-ZREM key member1 [member2 ...]
-
-# 返回有序集合中成员的数量
-ZCARD key
-
-# 返回有序集合中指定分数范围内的成员数量
-ZCOUNT key min max
-
-# 返回成员的排名（从小到大）
-ZRANK key member
-```
-
-### 6. Bitmaps
-```bash
-# 对位图中指定偏移量的位设置值（0 或 1）
-SETBIT key offset value
-
-# 获取位图中指定偏移量的位的值
-GETBIT key offset
-
-# 统计位图中值为 1 的位的数量
-BITCOUNT key [start end]
-```
-
-### 7. HyperLogLog
-```bash
-# 将一个或多个元素添加到 HyperLogLog 中
-PFADD key element [element ...]
-
-# 返回估算的唯一元素数量
-PFCOUNT key
-
-# 合并多个 HyperLogLog 并存储结果
-PFMERGE destkey sourcekey1 [sourcekey2 ...]
-```
-
-### 8. Geospatial
-```bash
-# 将指定的地理空间位置（经度、纬度、成员）添加到指定的键
-GEOADD key longitude latitude member
-
-# 计算两个成员之间的距离
-GEODIST key member1 member2 [unit]
-
-# 获取指定成员的地理位置
-GEOPOS key member1 [member2 ...]
-
-# 查询指定位置附近的成员
-GEORADIUS key longitude latitude radius unit [WITHDIST] [WITHCOORD] [ASC|DESC]
-```
-
-通过以上代码块，你可以方便地将这些命令复制到你的项目文档中，或者直接用于学习和参考。
 
 
 
 
 
-## 2.3 底层结构
+
+## 2.2 底层结构
 
 Redis 的底层数据结构分为 **基础结构** 和 **组合结构**，每种结构针对特定场景进行了优化。
 
@@ -354,6 +193,245 @@ typedef struct intset {
 
 ![image-20250527下午82457140](./assets/image-20250527%E4%B8%8B%E5%8D%8882457140.png)
 
+## 2.3 数据类型及其操作
+
+以下是 Redis 各种数据类型及其常用操作命令的 Markdown 格式代码块：
+
+### 1. 字符串（String）
+
+#### 操作
+
+```bash
+# 设置键值对
+SET key value
+
+# 获取键的值
+GET key
+
+# 增加键对应的整数值
+INCR key
+
+# 减少键对应的整数值
+DECR key
+
+# 增加键对应的整数值指定增量
+INCRBY key increment
+
+# 减少键对应的整数值指定减量
+DECRBY key decrement
+```
+
+#### 底层原理
+
+Redis 的 String 实际上是一个 **简单动态字符串（Simple Dynamic String, SDS）** 结构。SDS 是 Redis 自定义的一种数据结构，用于高效地处理字符串。它不仅包含了字符串的内容，还包含了一些额外的信息来优化内存管理和操作效率。
+
+==简单动态字符串（SDS）== ：结构组成：一个 SDS 包含三个主要部分：
+
+- len：记录了 SDS 中已占用的空间长度，即实际字符串的长度。
+- free：表示当前分配但未使用的空间大小，方便后续扩展而不需要频繁地重新分配内存。
+- buf[]：实际存储字符串内容的数组，以空字符 \0 结尾，兼容 C 字符串函数库。
+
+
+
+
+
+### 2. 哈希（Hash）
+
+#### 操作
+
+```bash
+# 为哈希表中的字段设置值
+HSET key field value
+
+# 获取哈希表中指定字段的值
+HGET key field
+
+# 同时设置多个字段
+HMSET key field1 value1 [field2 value2 ...]
+
+# 获取哈希表中所有字段和值
+HGETALL key
+
+# 判断哈希表中是否存在某个字段
+HEXISTS key field
+
+# 删除哈希表中的一个或多个字段
+HDEL key field1 [field2 ...]
+```
+
+#### 底层原理
+
+Hash 在 Redis 中是一种用于存储字段和值之间映射的数据结构，类似于 Java 或者 Python 中的字典（Dictionary）。它非常适合用来表示对象。
+
+**底层实现**：Redis 的 Hash 实现采用了两种不同的编码方式来优化内存使用和性能：
+
+- ziplist（压缩列表）：当 Hash 的元素数量较少且每个键值对都比较小时，Redis 使用 ziplist 来存储。Ziplist 是一种紧凑的数据结构，所有元素被连续地存储在一个块中。
+- hashtable（哈希表）：当 Hash 中的元素数量超过配置参数 hash-max-ziplist-entries 或者任一元素大小超过 hash-max-ziplist-value 时，Redis 将转换为 hashtable 形式存储。Hashtable 提供了更好的扩展性和更快的访问速度，但占用更多内存。
+
+
+
+
+
+### 3. 列表（List）
+
+#### 操作
+
+```bash
+# 将一个或多个值插入到列表头部
+LPUSH key value1 [value2 ...]
+
+# 将一个或多个值插入到列表尾部
+RPUSH key value1 [value2 ...]
+
+# 从列表左侧弹出元素
+LPOP key
+
+# 从列表右侧弹出元素
+RPOP key
+
+# 获取列表中指定范围内的元素
+LRANGE key start stop
+
+# 获取列表长度
+LLEN key
+```
+
+#### 底层原理
+
+
+
+
+
+
+
+
+
+
+
+### 4. 集合（Set）
+
+#### 操作
+
+```bash
+# 向集合添加一个或多个成员
+SADD key member1 [member2 ...]
+
+# 返回集合中的所有成员
+SMEMBERS key
+
+# 判断成员是否在集合中
+SISMEMBER key member
+
+# 移除集合中的一个或多个成员
+SREM key member1 [member2 ...]
+
+# 返回两个集合的交集
+SINTER key1 [key2 ...]
+
+# 返回两个集合的并集
+SUNION key1 [key2 ...]
+
+# 返回两个集合的差集
+SDIFF key1 [key2 ...]
+```
+
+#### 底层原理
+
+Set 是一个无序的不重复元素集合，支持集合间的交集、并集、差集等操作。
+
+**底层实现**：同样，Set 也有两种不同的内部编码方式：
+
+- **intset（整数集合）**：如果 Set 中的所有成员都是整数，并且数量不超过 set-max-intset-entries 配置的最大值，那么 Redis 会使用 intset 来存储这些整数。Intset 是一种高效的存储小范围整数的方式。
+- **hashtable（哈希表）**：一旦 Set 中包含了非整数类型的成员或者超过了上述限制，Redis 就会切换到 hashtable 来存储数据。Hashtable 能够高效地处理任意类型的元素，并保证集合内的唯一性。
+
+
+
+### 5. Sorted Set
+
+#### 操作
+
+```bash
+# 添加一个或多个成员到有序集合，或更新已存在成员的分数
+ZADD key score1 member1 [score2 member2 ...]
+
+# 按索引范围返回有序集合中的成员
+ZRANGE key start stop [WITHSCORES]
+
+# 按分数范围返回有序集合中的成员
+ZRANGEBYSCORE key min max [WITHSCORES]
+
+# 移除有序集合中的一个或多个成员
+ZREM key member1 [member2 ...]
+
+# 返回有序集合中成员的数量
+ZCARD key
+
+# 返回有序集合中指定分数范围内的成员数量
+ZCOUNT key min max
+
+# 返回成员的排名（从小到大）
+ZRANK key member
+```
+
+#### 底层原理
+
+Sorted Set 使用了一种叫做 跳表（Skip List） 加上 哈希表 的组合方式：
+
+- **跳表**：提供了一种快速查找和遍历已排序数据的方法，平均时间复杂度为 O(log N)。跳表允许快速插入、删除以及根据分数或排名获取元素。
+- **哈希表**：用于维护成员到分数的映射关系，使得通过成员名查找分数的操作可以在常数时间内完成。
+
+
+
+### 6. Bitmaps
+
+```bash
+# 对位图中指定偏移量的位设置值（0 或 1）
+SETBIT key offset value
+
+# 获取位图中指定偏移量的位的值
+GETBIT key offset
+
+# 统计位图中值为 1 的位的数量
+BITCOUNT key [start end]
+```
+
+### 7. HyperLogLog
+
+```bash
+# 将一个或多个元素添加到 HyperLogLog 中
+PFADD key element [element ...]
+
+# 返回估算的唯一元素数量
+PFCOUNT key
+
+# 合并多个 HyperLogLog 并存储结果
+PFMERGE destkey sourcekey1 [sourcekey2 ...]
+```
+
+### 8. Geospatial
+
+```bash
+# 将指定的地理空间位置（经度、纬度、成员）添加到指定的键
+GEOADD key longitude latitude member
+
+# 计算两个成员之间的距离
+GEODIST key member1 member2 [unit]
+
+# 获取指定成员的地理位置
+GEOPOS key member1 [member2 ...]
+
+# 查询指定位置附近的成员
+GEORADIUS key longitude latitude radius unit [WITHDIST] [WITHCOORD] [ASC|DESC]
+```
+
+通过以上代码块，你可以方便地将这些命令复制到你的项目文档中，或者直接用于学习和参考。
+
+
+
+
+
+
+
 ## 2.4 Redis 持久化
 
 `Redis` 提供了两种主要的持久化方式来将内存中的数据保存到硬盘上，以防止数据丢失。这两种方式分别是 `RDB（Redis DataBase）`和` AOF（Append Only File）`。
@@ -433,6 +511,17 @@ dbfilename dump.rdb  // 设置持久化文件的文件名
 
 
 
+> ==既然有RDB了，为什么还需要AOF呢？==
+>
+> - **减少数据丢失风险**
+>    RDB 的快照间隔可能无法满足高可靠性场景的需求。例如，金融交易系统需要尽可能少的数据丢失，AOF 的 `everysec` 策略可以保证最多丢失 1 秒的数据。
+>
+> - **支持细粒度恢复**
+>
+>   RDB 只能恢复到最后一次快照，而 AOF 可以通过修改日志文件实现更灵活的恢复。
+
+
+
 
 
 
@@ -473,6 +562,12 @@ dbfilename dump.rdb  // 设置持久化文件的文件名
 > - 当从节点断线重连时，如果偏移量（`offset`）仍在 `repl_backlog` 范围内，则触发**增量同步（PSYNC）**，否则需要**全量同步（SYNC）**
 > - **不涉及磁盘持久化**，纯内存操作，重启后丢失。
 
+> ==主从复制模式中，为什么使用 RDb，而不使用 AOF 呢？==
+>
+> - **主节点生成同步文件**：主节点生成 RDB 所消耗的性能低
+> - **传输过程**：RDB 传输快
+> - **从节点加载同步文件**：RDB 文件小，那么加载也快
+
 ![image-20250606下午93539508](./assets/image-20250606%E4%B8%8B%E5%8D%8893539508.png)
 
 > 什么时候执行全量同步？
@@ -486,13 +581,76 @@ dbfilename dump.rdb  // 设置持久化文件的文件名
 
 ### 2、哨兵模式
 
+<img src="./assets/image-20250606%E4%B8%8B%E5%8D%8894729863.png" alt="image-20250606下午94729863" style="zoom:50%;" />
+
+#### 服务状态监控
+
+![image-20250606下午94913846](./assets/image-20250606%E4%B8%8B%E5%8D%8894913846.png)
+
+> 哨兵既会监控主节点，也会监控从节点。
+
+#### 选举 master
+
+![image-20250606下午94954091](./assets/image-20250606%E4%B8%8B%E5%8D%8894954091.png)
+
+> 选举思路简化：
+>
+> 1. 筛选出符合要求的 slave 节点
+> 2. 根据优先级
+> 3. offset越大，优先级越高
+
+#### 故障转移
+
+![image-20250606下午95037123](./assets/image-20250606%E4%B8%8B%E5%8D%8895037123.png)
+
+#### boot项目使用哨兵模式
+
+为了使应用程序能够利用 Redis Sentinel 实现高可用性，需要正确配置 `RedisTemplate` 使用哨兵模式。![image-20250606下午95917719](./assets/image-20250606%E4%B8%8B%E5%8D%8895917719.png)
+
+### 3、分片集群模式
+
+> 主从和哨兵模式可以解决高可用、高并发读的问题，但是依然没有解决这两个问题：
+>
+> - 海量数据存储问题
+> - 高并发写的问题
+
+使用分片集群可以解决上述问题，分片集群特征：
+
+1. 集群中有多个 `master`，每个`master`保存不同的数据
+2. 每个`master`都可以有多个`slave`节点
+3. `master`之间通过`ping`监测彼此健康状态
+4. 客户端请求可以访问集群任意节点，最终都会被转发到正确节点
+
+<img src="./assets/image-20250606%E4%B8%8B%E5%8D%88100629717.png" alt="image-20250606下午100629717" style="zoom: 50%;" />
+
+#### 散列插槽
+
+- **键空间划分**：当一个键需要存储时，Redis首先使用CRC16算法对键名进行计算，并取计算结果的前16384位模作为该键对应的哈希槽编号。这样，每个键都被映射到0到16383之间的某个哈希槽。
+- **哈希槽分配**：这16384个哈希槽会被分配给集群中的不同节点。例如，在一个有3个节点的集群中，可能有5461个哈希槽被分配给第一个节点，另外5461个分配给第二个节点，剩下的5462个分配给第三个节点。
+- **数据存储**：根据键计算出对应的哈希槽后，Redis会将数据存储到负责该哈希槽的节点上。如果客户端请求的数据不在当前节点，则该节点会返回正确的节点信息给客户端，客户端可以据此直接连接到正确的节点进行操作。
+
+
+
+#### 集群伸缩
+
+Redis 集群的伸缩基于 哈希槽（Hash Slot） 的迁移实现。整个集群有 16384 个哈希槽，每个槽对应一个键值对集合。通过将这些槽分配到不同节点，Redis 集群实现了数据的分布式存储和负载均衡。
+
+- 扩容：添加新节点后，将部分哈希槽从现有节点迁移至新节点。
+- 缩容：移除节点前，将该节点管理的哈希槽迁移至其他节点。
+
+伸缩过程中，槽迁移是核心操作，确保数据分布的动态调整。
+
+
+
+#### 故障转移
 
 
 
 
 
 
-### 3、集群模式
+
+
 
 
 
@@ -652,6 +810,34 @@ return nil;
 若存在的情况下，且唯一标识匹配，使用 `hincrby` 对 fileKey 的值 -1，然后判断计算之后可重入次数。当前值 > 0 表示持有的锁存在重入情况，重新设置超时时间，返回值 1；
 
 若值小于等于 0，表明锁释放了，执行 `del`释放锁。
+
+## 2.7、Redisson
+
+
+
+
+
+
+
+## 2.8、布隆过滤器
+
+布隆过滤器（Bloom Filter）是一种空间效率非常高的概率型数据结构，主要用于判断一个元素是否在一个集合中。它的优点是能够以较小的存储代价实现快速查找，并且可以处理海量数据；缺点是有一定的误判率，即可能会错误地认为某个不在集合中的元素实际上在集合中（假阳性），但不会出现假阴性（即如果布隆过滤器说某个元素不在集合中，那它一定不在）。
+
+**初始化**
+
+- 创建一个长度为 m 的位数组（bit array），并将其所有位初始化为0。
+- 选择 k 个独立的哈希函数（hash function），这些哈希函数的输出范围均应在 [0, m-1] 之间。
+
+**添加元素**
+
+- 当向布隆过滤器中添加一个元素时，该元素会经过 k 个哈希函数的计算，得到 k 个哈希值。
+- 根据这 k 个哈希值，在位数组中标记对应的位置为1（若已经是1，则保持不变）。
+
+**查询元素**
+
+- 当需要查询一个元素是否存在于布隆过滤器中时，同样使用相同的 k 个哈希函数对该元素进行计算。
+- 如果所有根据哈希函数计算出的位置上的值均为1，则认为该元素可能存在于集合中（存在假阳性的可能性）。
+  如果有任何一个位置上的值为0，则确定该元素肯定不存在于集合中。
 
 
 

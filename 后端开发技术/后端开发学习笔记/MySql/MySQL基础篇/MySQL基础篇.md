@@ -5120,17 +5120,18 @@ MySQL从5.7版本直接跳跃发布了8.0版本 ，可见这是一个令人兴�
 
 ```mysql
 CREATE TABLE sales(
-id INT PRIMARY KEY AUTO_INCREMENT,
-city VARCHAR(15),
-county VARCHAR(15),
-sales_value DECIMAL
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  city VARCHAR(15),
+  county VARCHAR(15),
+  sales_value DECIMAL
 );
-INSERT INTO sales(city,county,sales_value)
+INSERT INTO 
+	sales(city,county,sales_value)
 VALUES
-('北京','海淀',10.00),
-('北京','朝阳',20.00),
-('上海','黄埔',30.00),
-('上海','长宁',10.00);
+  ('北京','海淀',10.00),
+  ('北京','朝阳',20.00),
+  ('上海','黄埔',30.00),
+  ('上海','长宁',10.00);
 ```
 
 查询：

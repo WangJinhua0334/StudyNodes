@@ -1,0 +1,214 @@
+{
+  "main": {
+    "id": "cf897b941006a809",
+    "type": "split",
+    "children": [
+      {
+        "id": "0cf74543d15a85b6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a27f2fa97ddcbaa3",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Excalidraw/Drawing 2025-06-13 12.57.00.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "Drawing 2025-06-13 12.57.00.excalidraw"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "9a0968ce5d4f8a9a",
+    "type": "split",
+    "children": [
+      {
+        "id": "0dee9264968da576",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d9fa441985d6797b",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "d1eb36084c8ecdd4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "aac252b4ac795397",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 321.5
+  },
+  "right": {
+    "id": "3037df0f90119136",
+    "type": "split",
+    "children": [
+      {
+        "id": "9ac55ed553220e49",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c4c6094e943ec871",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Excalidraw/Drawing 2025-06-13 12.57.00.excalidraw.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Drawing 2025-06-13 12.57.00.excalidraw 的反向链接列表"
+            }
+          },
+          {
+            "id": "e5ef51ffcf8c3135",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "后端开发技术/Pasted image 20250131175404.png",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Pasted image 20250131175404 的出链列表"
+            }
+          },
+          {
+            "id": "bb555551531e5707",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "490a2942e4f9f999",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "后端开发技术/Pasted image 20250131175404.png",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Pasted image 20250131175404 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "markdown-importer:打开 Markdown 格式转换器": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false
+    }
+  },
+  "active": "a27f2fa97ddcbaa3",
+  "lastOpenFiles": [
+    "Excalidraw/Drawing 2025-06-16 01.06.13.excalidraw.md",
+    "Excalidraw/Drawing 2025-06-13 12.57.00.excalidraw.md",
+    "Excalidraw/Scripts/Downloaded/Mindmap format.svg",
+    "Excalidraw/Scripts/Downloaded/Mindmap format.md",
+    "Excalidraw/Scripts/Downloaded",
+    "Excalidraw/Scripts",
+    "后端开发技术/后端开发学习笔记/Java并发/3. CompletableFuture异步执行~.md",
+    "后端开发技术/后端开发学习笔记/Java并发/3. CompletableFuture异步执行.md",
+    "后端开发技术/后端开发学习笔记/Java并发/assets/image-20250731下午43328111.png",
+    "后端开发技术/后端开发学习笔记/事务（Spring、Redis、RocketMQ）/Spring事务传播机制.md",
+    "后端开发技术/Excalidraw/Drawing 2025-05-29 01.14.31.excalidraw.md",
+    "后端开发技术/后端开发学习笔记/MySql/自己写的笔记/高级/存储过程.md",
+    "后端开发技术/面试题/clickhouse 集群部署1.md",
+    "后端开发技术/后端开发学习笔记/MySql/自己写的笔记/高级/窗口函数-题目.md",
+    "后端开发技术/后端开发学习笔记/MySql/自己写的笔记/高级/存储过程题目.md",
+    "后端开发技术/面试题/clickhouse 集群部署.md",
+    "后端开发技术/面试题/Untitled.md",
+    "Pasted Image 20250722175059_287.png",
+    "后端开发技术/Excalidraw/spring 事务.excalidraw.md",
+    "后端开发技术/spring 事务.excalidraw.md",
+    "Excalidraw/Drawing 2025-07-12 18.10.09.excalidraw.md",
+    "后端开发技术/后端开发学习笔记/Java基础/assets/image-20250712下午55446450.png",
+    "后端开发技术/后端开发学习笔记/RabbitMQ/面试题目.md",
+    "后端开发技术/后端开发学习笔记/RabbitMQ/Untitled.md",
+    "后端开发技术/后端开发学习笔记/SpringCloud/openFeign/assets/Pasted image 20250512103644.png",
+    "后端开发技术/后端开发学习笔记/SpringCloud/openFeign/assets/Pasted image 20250512103717.png",
+    "后端开发技术/后端开发学习笔记/Java基础/异常处理机制~.md",
+    "后端开发技术/后端开发学习笔记/Java基础/异常处理机制.md",
+    "后端开发技术/后端开发学习笔记/Java基础/Untitled 1.md",
+    "后端开发技术/面试题/6.24 下午面试-深圳捷易检测有限公司.md",
+    "后端开发技术/面试题/Java后端开发/Untitled.md",
+    "后端开发技术/后端开发学习笔记/Java基础/Untitled.md",
+    "后端开发技术/后端开发学习笔记/Java基础/泛型~.md",
+    "后端开发技术/后端开发学习笔记/Java基础/泛型.md",
+    "后端开发技术/后端开发学习笔记/SpringCloud/seata/assets/image-20250617上午91704568.png",
+    "Pasted Image 20250617001108_996.png",
+    "Pasted Image 20250617001016_323.png",
+    "Pasted Image 20250617000701_714.png",
+    "Excalidraw",
+    "后端开发技术/后端开发学习笔记/分布式解决方案/分布式锁/Redis实现分布式锁/assets"
+  ]
+}

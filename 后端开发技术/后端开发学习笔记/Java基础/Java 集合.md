@@ -4,12 +4,9 @@
 
 `Collection` 是集合框架的顶层接口之一，表示一组单独的对象（单列集合）。它主要包括以下子接口和实现类：
 
-- List：有序集合，允许重复元素。
-  - 实现类：`ArrayList`、`LinkedList`、`Vector`、`Stack`。
-- Set：不允许重复元素的集合。
-  - 实现类：`HashSet`、`LinkedHashSet`、`TreeSet`。
-- Queue：队列，通常用于先进先出（FIFO）的操作。
-  - 实现类：`LinkedList`、`PriorityQueue`、`ArrayDeque`。
+- **List**：有序集合，允许重复元素，实现类：`ArrayList`、`LinkedList`、`Vector`、`Stack`。
+- **Set**：不允许重复元素的集合，实现类：`HashSet`、`LinkedHashSet`、`TreeSet`。
+- **Queue**：队列，通常用于先进先出（FIFO）的操作，实现类：`LinkedList`、`PriorityQueue`、`ArrayDeque`。
 
 特点：
 
@@ -37,7 +34,13 @@
 
 
 
-# 二、Collection 集合
+
+
+
+
+
+
+# 二、容器的原理讲解
 
 ## 2.1 List接口及其实现类
 
@@ -221,7 +224,7 @@ boolean removeLastOccurrence(Object o); // 删除列表中最后一次出现的�
 
 // 判断操作
 boolean contains(Object o); // 判断列表是否包含指定元素
-boolean isEmpty(); // 判断列表是否为空
+boolean isEmpty();  // 判断列表是否为空
 
 // 查找操作
 int indexOf(Object o); // 返回指定元素首次出现的索引，若不存在则返回 -1
@@ -251,8 +254,6 @@ E poll(); // 检索并移除队列头部元素（等同于 removeFirst）
 E pollFirst(); // 检索并移除第一个元素
 E pollLast(); // 检索并移除最后一个元素
 ```
-
-
 
 ### 2.1.4 Vector类
 
@@ -444,7 +445,7 @@ Iterator<E> iterator(); // 返回集合的迭代器
 
 Queue 是 Java 集合框架中的一个接口，位于 java.util 包中。它通常用于实现队列数据结构（FIFO：先进先出）。除了基本的集合操作外，Queue 提供了额外的方法来插入、提取和检查元素。
 
-特点
+特点：
 
 - 先进先出 (FIFO)：默认情况下，队列按照元素进入的顺序处理。
 - 可选阻塞操作：某些实现（如 BlockingQueue）支持阻塞插入和移除操作，适用于生产者-消费者模式。
@@ -471,12 +472,6 @@ E peek(); // 获取但不移除此队列的头；如果此队列为空，则返�
 
 
 
-
-
-
-
-
-
 # 三、Map集合
 
 
@@ -485,7 +480,7 @@ E peek(); // 获取但不移除此队列的头；如果此队列为空，则返�
 
 `Map` 是 Java 集合框架中的一个接口，位于 `java.util` 包中。与 `List` 和 `Set` 不同，`Map` 存储键值对（key-value pairs），每个键映射到一个值。`Map` 中的键是唯一的，但不同的键可以映射到相同的值。
 
-**特点**
+**特点**：
 
 - **键唯一性**：每个键最多只能映射到一个值，即不能有重复的键。
 - **无序性**：除非特别指定，否则 `Map` 中的元素没有固定的顺序。
@@ -589,11 +584,7 @@ default V compute(K key, BiFunction<? super K, ? super V, ? extends V> remapping
 
 `ConcurrentHashMap` 是 Java 集合框架中的一个线程安全的哈希表实现，它提供了比同步包装器（如 `Collections.synchronizedMap(new HashMap<>())`）更好的并发性能。
 
-
-
-### 1. 原理
-
-### **分段锁机制（JDK 1.7 及之前）**
+#### **分段锁机制（JDK 1.7 及之前）**
 
 在 JDK 1.7 及之前的版本中，`ConcurrentHashMap` 主要通过一种叫做“分段锁”（Segment）的技术来实现高并发访问。其基本思想是将整个哈希表划分为多个片段（Segment），每个 Segment 都是一个独立的锁。这样，在多线程环境下，不同的线程可以同时对不同的 Segment 进行操作，从而减少了锁竞争，提高了并发度。
 
@@ -601,7 +592,7 @@ default V compute(K key, BiFunction<? super K, ? super V, ? extends V> remapping
 - **并发度**：默认情况下，`ConcurrentHashMap` 分成 16 个 Segment，这意味着理论上最多可以同时支持 16 个线程的并发写入操作（如果这些线程正好分布在不同的 Segment 上）。
 - **读取操作**：对于读取操作，`ConcurrentHashMap` 不需要加锁，因为它是基于 volatile 关键字来保证可见性的。
 
-### **CAS + synchronized 锁（JDK 1.8 及之后）**
+#### **CAS + synchronized 锁（JDK 1.8 及之后）**
 
 从 JDK 1.8 开始，`ConcurrentHashMap` 对其实现进行了重大改进，放弃了原有的分段锁机制，转而采用了一种更细粒度的锁策略，主要依赖于 CAS（Compare-And-Swap，比较并交换）操作和 synchronized 关键字。
 
@@ -612,3 +603,16 @@ default V compute(K key, BiFunction<? super K, ? super V, ? extends V> remapping
 3. **CAS 操作**：使用 CAS 操作来进行无锁化的更新尝试，比如插入新节点时会先尝试 CAS 更新头结点指针，只有当 CAS 失败（即有其他线程已经修改了该位置的数据）时才会进入锁控制流程。
 4. **扩容机制**：当 `ConcurrentHashMap` 达到容量限制时会发生扩容。与 `HashMap` 类似，扩容过程中会重新计算元素的位置，并将其移动到新的数组中。不过，`ConcurrentHashMap` 的扩容过程是支持并发执行的，即多个线程可以同时参与扩容过程。
 5. **弱一致性迭代器**：`ConcurrentHashMap` 提供了弱一致性的迭代器，这意味着即使在迭代过程中有其他线程修改了映射，迭代器也不会抛出 `ConcurrentModificationException` 异常，而是可能会看到旧值或新值，但不会导致程序崩溃。
+
+
+
+# 四、线程安全性
+
+
+
+
+
+
+
+
+
